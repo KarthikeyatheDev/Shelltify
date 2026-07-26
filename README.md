@@ -61,23 +61,23 @@ Screenshots:
 
 | Setting | Default | Description |
 |---|---|---|
-| `terminalNotify.enableSuccessNotification` | `true` | Notify when a command exits 0. |
-| `terminalNotify.enableFailureNotification` | `true` | Notify when a command exits non-zero. |
-| `terminalNotify.enableCancelledNotification` | `true` | Notify when a command is cancelled (e.g. Ctrl+C). |
-| `terminalNotify.minimumDuration` | `3` | Minimum duration, in seconds, before a **successful** command notifies. Failures, cancellations, and undetermined-exit-code results always notify, regardless of duration. |
-| `terminalNotify.enableSound` | `false` | Play a sound alongside notifications. |
-| `terminalNotify.soundType` | `"system"` | `"system"` or `"custom"`. |
-| `terminalNotify.customSound` | `""` | Path to a sound file, used when `soundType` is `"custom"`. |
-| `terminalNotify.ignoreCommands` | `[]` | Commands to never notify for — exact strings or `/regex/flags`. |
-| `terminalNotify.showDuration` | `true` | Include duration in the notification text. |
-| `terminalNotify.showTerminalName` | `true` | Include the terminal's name in the notification text. |
-| `terminalNotify.showExitCode` | `true` | Include the exit code in failure notifications. |
-| `terminalNotify.nativeNotifications` | `false` | Also raise a native OS notification when VS Code is unfocused/minimized. |
+| `shelltify.enableSuccessNotification` | `true` | Notify when a command exits 0. |
+| `shelltify.enableFailureNotification` | `true` | Notify when a command exits non-zero. |
+| `shelltify.enableCancelledNotification` | `true` | Notify when a command is cancelled (e.g. Ctrl+C). |
+| `shelltify.minimumDuration` | `3` | Minimum duration, in seconds, before a **successful** command notifies. Failures, cancellations, and undetermined-exit-code results always notify, regardless of duration. |
+| `shelltify.enableSound` | `false` | Play a sound alongside notifications. |
+| `shelltify.soundType` | `"system"` | `"system"` or `"custom"`. |
+| `shelltify.customSound` | `""` | Path to a sound file, used when `soundType` is `"custom"`. |
+| `shelltify.ignoreCommands` | `[]` | Commands to never notify for — exact strings or `/regex/flags`. |
+| `shelltify.showDuration` | `true` | Include duration in the notification text. |
+| `shelltify.showTerminalName` | `true` | Include the terminal's name in the notification text. |
+| `shelltify.showExitCode` | `true` | Include the exit code in failure notifications. |
+| `shelltify.nativeNotifications` | `false` | Also raise a native OS notification when VS Code is unfocused/minimized. |
 
 Example ignore list:
 
 ```json
-"terminalNotify.ignoreCommands": [
+"shelltify.ignoreCommands": [
   "npm run dev",
   "tail -f",
   "docker compose up",
@@ -130,7 +130,7 @@ The in-editor popup still works even if this fails — native notifications are 
 Native notifications also only fire while the VS Code window is unfocused (by design — that's the point of them); the output channel logs when one is skipped for being focused, so you can tell the difference between "skipped because focused" and "attempted but failed."
 
 **A command finished but I never got notified.**
-Check the output channel for a line starting with "Notification skipped for..." — it names the exact reason (ignore list, notifications toggled off, etc.). If instead you see "Could not determine an exit code," that's the Shell Integration limitation above — you should still get a "❔ finished (exit code unknown)" notification for it; if you don't see even that, check whether `terminalNotify.toggleNotifications` was switched off.
+Check the output channel for a line starting with "Notification skipped for..." — it names the exact reason (ignore list, notifications toggled off, etc.). If instead you see "Could not determine an exit code," that's the Shell Integration limitation above — you should still get a "❔ finished (exit code unknown)" notification for it; if you don't see even that, check whether `shelltify.toggleNotifications` was switched off.
 
 ## Roadmap
 

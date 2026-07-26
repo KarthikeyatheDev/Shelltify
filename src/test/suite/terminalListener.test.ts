@@ -80,7 +80,7 @@ function buildHarness() {
 }
 
 async function updateSetting(key: string, value: unknown): Promise<void> {
-  await vscode.workspace.getConfiguration('terminalNotify').update(key, value, vscode.ConfigurationTarget.Global);
+  await vscode.workspace.getConfiguration('shelltify').update(key, value, vscode.ConfigurationTarget.Global);
 }
 
 suite('TerminalListener', () => {

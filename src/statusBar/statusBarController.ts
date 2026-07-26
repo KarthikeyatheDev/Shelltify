@@ -14,7 +14,7 @@ export class StatusBarController implements vscode.Disposable {
 
   constructor(terminalListener: TerminalListener) {
     this.item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-    this.item.command = 'terminalNotify.viewHistory';
+    this.item.command = 'shelltify.viewHistory';
     this.item.tooltip = 'Shelltify — click to view command history';
 
     this.disposables.push(

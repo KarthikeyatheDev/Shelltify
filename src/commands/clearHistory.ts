@@ -6,7 +6,7 @@ export function registerClearHistoryCommand(
   historyManager: HistoryManager,
 ): void {
   context.subscriptions.push(
-    vscode.commands.registerCommand('terminalNotify.clearHistory', async () => {
+    vscode.commands.registerCommand('shelltify.clearHistory', async () => {
       if (historyManager.getAll().length === 0) {
         void vscode.window.showInformationMessage('Shelltify: history is already empty.');
         return;

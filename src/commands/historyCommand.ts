@@ -16,7 +16,7 @@ export function registerHistoryCommand(
   historyManager: HistoryManager,
 ): void {
   context.subscriptions.push(
-    vscode.commands.registerCommand('terminalNotify.viewHistory', async () => {
+    vscode.commands.registerCommand('shelltify.viewHistory', async () => {
       const records = historyManager.getAll();
 
       if (records.length === 0) {

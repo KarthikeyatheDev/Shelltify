@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { CommandExecutionRecord } from '../models/execution';
 import { Logger } from '../utils/logger';
 
-const STORAGE_KEY = 'terminalNotify.history';
+const STORAGE_KEY = 'shelltify.history';
 const MAX_ENTRIES = 200;
 
 /**

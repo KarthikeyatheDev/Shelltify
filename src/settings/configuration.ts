@@ -2,11 +2,11 @@ import * as vscode from 'vscode';
 import { isCommandIgnored as isCommandIgnoredPure } from '../utils/ignoreListMatcher';
 import { Logger } from '../utils/logger';
 
-const SECTION = 'terminalNotify';
+const SECTION = 'shelltify';
 
 export type SoundType = 'system' | 'custom';
 
-export interface TerminalNotifySettings {
+export interface shelltifySettings {
   readonly enableSuccessNotification: boolean;
   readonly enableFailureNotification: boolean;
   readonly enableCancelledNotification: boolean;
@@ -23,7 +23,7 @@ export interface TerminalNotifySettings {
   readonly cancelledExitCodes: readonly number[];
 }
 
-export function getSettings(scope?: vscode.ConfigurationScope): TerminalNotifySettings {
+export function getSettings(scope?: vscode.ConfigurationScope): shelltifySettings {
   const cfg = vscode.workspace.getConfiguration(SECTION, scope);
   return {
     enableSuccessNotification: cfg.get<boolean>('enableSuccessNotification', true),

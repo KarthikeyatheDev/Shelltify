@@ -1,6 +1,6 @@
 import { execFile } from 'child_process';
 import * as vscode from 'vscode';
-import { TerminalNotifySettings } from '../settings/configuration';
+import { shelltifySettings } from '../settings/configuration';
 import { Logger } from '../utils/logger';
 
 /**
@@ -14,7 +14,7 @@ import { Logger } from '../utils/logger';
 export class SoundService {
   constructor(private readonly logger: Logger) {}
 
-  play(settings: TerminalNotifySettings): void {
+  play(settings: shelltifySettings): void {
     if (!settings.enableSound) {
       return;
     }

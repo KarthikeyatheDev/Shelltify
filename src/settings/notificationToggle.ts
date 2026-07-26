@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 
-const STORAGE_KEY = 'terminalNotify.masterEnabled';
+const STORAGE_KEY = 'shelltify.masterEnabled';
 
 /**
  * A single master on/off switch for notifications, independent of

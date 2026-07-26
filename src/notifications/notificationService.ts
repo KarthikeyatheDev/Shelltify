@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { CommandExecutionRecord, ExecutionStatus } from '../models/execution';
-import { TerminalNotifySettings } from '../settings/configuration';
+import { shelltifySettings } from '../settings/configuration';
 import { formatDuration } from '../utils/duration';
 import { Logger } from '../utils/logger';
 import { SoundService, isWindowUnfocused } from './soundService';
@@ -24,7 +24,7 @@ export class NotificationService {
   async notify(
     record: CommandExecutionRecord,
     terminal: vscode.Terminal,
-    settings: TerminalNotifySettings,
+    settings: shelltifySettings,
   ): Promise<void> {
     const kind = this.classify(record);
     if (!kind) {
@@ -78,7 +78,7 @@ export class NotificationService {
     }
   }
 
-  private isPopupEnabled(kind: NotificationKind, settings: TerminalNotifySettings): boolean {
+  private isPopupEnabled(kind: NotificationKind, settings: shelltifySettings): boolean {
     switch (kind) {
       case 'success':
         return settings.enableSuccessNotification;
@@ -122,7 +122,7 @@ export class NotificationService {
   private buildMessage(
     kind: NotificationKind,
     record: CommandExecutionRecord,
-    settings: TerminalNotifySettings,
+    settings: shelltifySettings,
   ): string {
     const icon = { success: '✔', failure: '❌', cancelled: '⚠', unknown: '❔' }[kind];
     const verb = {
@@ -156,7 +156,7 @@ export class NotificationService {
   private async present(
     kind: NotificationKind,
     message: string,
-    settings: TerminalNotifySettings,
+    settings: shelltifySettings,
   ): Promise<string | undefined> {
     const actions = [ACTION_OPEN_TERMINAL, ACTION_COPY_COMMAND, ACTION_DISMISS];
 

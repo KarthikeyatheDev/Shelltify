@@ -37,60 +37,60 @@
   "contributes": {
     "commands": [
       {
-        "command": "terminalNotify.toggleNotifications",
+        "command": "shelltify.toggleNotifications",
         "title": "Shelltify: Toggle Notifications"
       },
       {
-        "command": "terminalNotify.viewHistory",
+        "command": "shelltify.viewHistory",
         "title": "Shelltify: View History"
       },
       {
-        "command": "terminalNotify.clearHistory",
+        "command": "shelltify.clearHistory",
         "title": "Shelltify: Clear History"
       },
       {
-        "command": "terminalNotify.testSuccessNotification",
+        "command": "shelltify.testSuccessNotification",
         "title": "Shelltify: Test Success Notification"
       },
       {
-        "command": "terminalNotify.testFailureNotification",
+        "command": "shelltify.testFailureNotification",
         "title": "Shelltify: Test Failure Notification"
       },
       {
-        "command": "terminalNotify.openSettings",
+        "command": "shelltify.openSettings",
         "title": "Shelltify: Open Settings"
       }
     ],
     "configuration": {
       "title": "Shelltify",
       "properties": {
-        "terminalNotify.enableSuccessNotification": {
+        "shelltify.enableSuccessNotification": {
           "type": "boolean",
           "default": true,
           "description": "Show a notification when a terminal command finishes successfully."
         },
-        "terminalNotify.enableFailureNotification": {
+        "shelltify.enableFailureNotification": {
           "type": "boolean",
           "default": true,
           "description": "Show a notification when a terminal command fails (non-zero exit code)."
         },
-        "terminalNotify.enableCancelledNotification": {
+        "shelltify.enableCancelledNotification": {
           "type": "boolean",
           "default": true,
           "description": "Show a notification when a terminal command is cancelled (e.g. Ctrl+C)."
         },
-        "terminalNotify.minimumDuration": {
+        "shelltify.minimumDuration": {
           "type": "number",
           "default": 3,
           "description": "Minimum command duration, in seconds, before a notification is shown."
         },
-        "terminalNotify.autoDismissSeconds": {
+        "shelltify.autoDismissSeconds": {
           "type": "number",
           "default": 7,
           "minimum": 0,
           "description": "Automatically dismiss notifications after this many seconds. The VS Code popup always shows Open Terminal / Copy Command / Dismiss buttons — the timer just stops awaiting your click (the toast may linger in the notification tray). Also controls the native OS notification timeout when nativeNotifications is enabled. Set to 0 to wait indefinitely for a button click."
         },
-        "terminalNotify.cancelledExitCodes": {
+        "shelltify.cancelledExitCodes": {
           "type": "array",
           "items": {
             "type": "number"
@@ -98,12 +98,12 @@
           "default": [],
           "description": "Extra exit codes to treat as \"cancelled\" (Ctrl+C). Check the Shelltify output channel for the exit code your setup reports and add it here if Ctrl+C still shows as a failure."
         },
-        "terminalNotify.enableSound": {
+        "shelltify.enableSound": {
           "type": "boolean",
           "default": false,
           "description": "Play a sound alongside notifications."
         },
-        "terminalNotify.soundType": {
+        "shelltify.soundType": {
           "type": "string",
           "enum": [
             "system",
@@ -112,12 +112,12 @@
           "default": "system",
           "description": "Which sound to play when enableSound is on."
         },
-        "terminalNotify.customSound": {
+        "shelltify.customSound": {
           "type": "string",
           "default": "",
           "description": "Path to a custom sound file, used when soundType is 'custom'."
         },
-        "terminalNotify.ignoreCommands": {
+        "shelltify.ignoreCommands": {
           "type": "array",
           "items": {
             "type": "string"
@@ -125,22 +125,22 @@
           "default": [],
           "description": "Commands to never notify for. Supports exact strings and /regex/ patterns."
         },
-        "terminalNotify.showDuration": {
+        "shelltify.showDuration": {
           "type": "boolean",
           "default": true,
           "description": "Include the command's execution duration in notifications."
         },
-        "terminalNotify.showTerminalName": {
+        "shelltify.showTerminalName": {
           "type": "boolean",
           "default": true,
           "description": "Include the terminal name in notifications."
         },
-        "terminalNotify.showExitCode": {
+        "shelltify.showExitCode": {
           "type": "boolean",
           "default": true,
           "description": "Include the exit code in failure notifications."
         },
-        "terminalNotify.nativeNotifications": {
+        "shelltify.nativeNotifications": {
           "type": "boolean",
           "default": false,
           "description": "Also trigger a native OS notification when VS Code is minimized or unfocused."

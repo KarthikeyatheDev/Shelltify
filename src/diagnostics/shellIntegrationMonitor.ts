@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { Logger } from '../utils/logger';
 
-const POPUP_SHOWN_KEY = 'terminalNotify.shellIntegrationWarningShown';
+const POPUP_SHOWN_KEY = 'shelltify.shellIntegrationWarningShown';
 const GRACE_PERIOD_MS = 4000;
 
 /**

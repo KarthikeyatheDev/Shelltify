@@ -2,12 +2,12 @@ import * as assert from 'assert';
 import * as vscode from 'vscode';
 
 const EXPECTED_COMMANDS = [
-  'terminalNotify.toggleNotifications',
-  'terminalNotify.viewHistory',
-  'terminalNotify.clearHistory',
-  'terminalNotify.testSuccessNotification',
-  'terminalNotify.testFailureNotification',
-  'terminalNotify.openSettings',
+  'shelltify.toggleNotifications',
+  'shelltify.viewHistory',
+  'shelltify.clearHistory',
+  'shelltify.testSuccessNotification',
+  'shelltify.testFailureNotification',
+  'shelltify.openSettings',
 ];
 
 suite('Extension activation', () => {
@@ -26,7 +26,7 @@ suite('Extension activation', () => {
   });
 
   test('default settings match package.json declarations', () => {
-    const cfg = vscode.workspace.getConfiguration('terminalNotify');
+    const cfg = vscode.workspace.getConfiguration('shelltify');
     assert.strictEqual(cfg.get('enableSuccessNotification'), true);
     assert.strictEqual(cfg.get('enableFailureNotification'), true);
     assert.strictEqual(cfg.get('enableCancelledNotification'), true);
