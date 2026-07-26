@@ -12,7 +12,7 @@ const EXPECTED_COMMANDS = [
 
 suite('Extension activation', () => {
   test('activates and registers every declared command', async () => {
-    const extension = vscode.extensions.getExtension('your-publisher-id.terminal-notify');
+    const extension = vscode.extensions.getExtension('karthikeya-theDev.shelltify');
     assert.ok(extension, 'extension should be discoverable by its id');
 
     if (!extension!.isActive) {

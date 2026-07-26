@@ -49,4 +49,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automatic detection of missing Shell Integration, with a one-time warning and a link to VS Code's docs.
 - Full settings surface (12 settings) — see README.
 
-[0.1.0]: https://github.com/your-publisher-id/shelltify/releases/tag/v0.1.0
+[0.1.0]: https://github.com/karthikeya-theDev/shelltify/releases/tag/v0.1.0

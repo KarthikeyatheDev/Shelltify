@@ -3,7 +3,7 @@
   "displayName": "Shelltify",
   "description": "Get notified when terminal commands finish, fail, or are cancelled — for any shell, any command, using VS Code's native Shell Integration API.",
   "version": "0.1.0",
-  "publisher": "your-publisher-id",
+  "publisher": "karthikeya-theDev",
   "license": "MIT",
   "engines": {
     "vscode": "^1.93.0"
@@ -24,12 +24,12 @@
   "icon": "resources/logo.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-publisher-id/shelltify.git"
+    "url": "https://github.com/KarthikeyatheDev/Shelltify"
   },
   "bugs": {
-    "url": "https://github.com/your-publisher-id/shelltify/issues"
+    "url": "https://github.com/KarthikeyatheDev/Shelltify/issues"
   },
-  "homepage": "https://github.com/your-publisher-id/shelltify#readme",
+  "homepage": "https://github.com/KarthikeyatheDev/Shelltify#readme",
   "activationEvents": [
     "onStartupFinished"
   ],

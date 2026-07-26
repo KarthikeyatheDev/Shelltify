@@ -190,7 +190,7 @@ This produces `shelltify-<version>.vsix` in the project root — install it with
 To publish to the VS Code Marketplace:
 
 1. Create a [publisher](https://marketplace.visualstudio.com/manage) and replace
-   `your-publisher-id` in `package.json` (the `publisher` field, and the `repository`/`bugs`/`homepage` URLs)
+   `karthikeya-theDev` in `package.json` (the `publisher` field, and the `repository`/`bugs`/`homepage` URLs)
    with your real publisher id.
 2. Get a Personal Access Token from Azure DevOps with **Marketplace: Manage** scope.
 3. Log in and publish:
