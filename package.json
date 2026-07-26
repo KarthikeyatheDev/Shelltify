@@ -1,0 +1,184 @@
+{
+  "name": "shelltify",
+  "displayName": "Shelltify",
+  "description": "Get notified when terminal commands finish, fail, or are cancelled — for any shell, any command, using VS Code's native Shell Integration API.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other",
+    "Notebooks"
+  ],
+  "keywords": [
+    "terminal",
+    "notification",
+    "shell integration",
+    "productivity",
+    "build",
+    "docker",
+    "notify"
+  ],
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-publisher-id/shelltify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-publisher-id/shelltify/issues"
+  },
+  "homepage": "https://github.com/your-publisher-id/shelltify#readme",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalNotify.toggleNotifications",
+        "title": "Shelltify: Toggle Notifications"
+      },
+      {
+        "command": "terminalNotify.viewHistory",
+        "title": "Shelltify: View History"
+      },
+      {
+        "command": "terminalNotify.clearHistory",
+        "title": "Shelltify: Clear History"
+      },
+      {
+        "command": "terminalNotify.testSuccessNotification",
+        "title": "Shelltify: Test Success Notification"
+      },
+      {
+        "command": "terminalNotify.testFailureNotification",
+        "title": "Shelltify: Test Failure Notification"
+      },
+      {
+        "command": "terminalNotify.openSettings",
+        "title": "Shelltify: Open Settings"
+      }
+    ],
+    "configuration": {
+      "title": "Shelltify",
+      "properties": {
+        "terminalNotify.enableSuccessNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a notification when a terminal command finishes successfully."
+        },
+        "terminalNotify.enableFailureNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a notification when a terminal command fails (non-zero exit code)."
+        },
+        "terminalNotify.enableCancelledNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a notification when a terminal command is cancelled (e.g. Ctrl+C)."
+        },
+        "terminalNotify.minimumDuration": {
+          "type": "number",
+          "default": 3,
+          "description": "Minimum command duration, in seconds, before a notification is shown."
+        },
+        "terminalNotify.autoDismissSeconds": {
+          "type": "number",
+          "default": 7,
+          "minimum": 0,
+          "description": "Automatically dismiss notifications after this many seconds. The VS Code popup always shows Open Terminal / Copy Command / Dismiss buttons — the timer just stops awaiting your click (the toast may linger in the notification tray). Also controls the native OS notification timeout when nativeNotifications is enabled. Set to 0 to wait indefinitely for a button click."
+        },
+        "terminalNotify.cancelledExitCodes": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "default": [],
+          "description": "Extra exit codes to treat as \"cancelled\" (Ctrl+C). Check the Shelltify output channel for the exit code your setup reports and add it here if Ctrl+C still shows as a failure."
+        },
+        "terminalNotify.enableSound": {
+          "type": "boolean",
+          "default": false,
+          "description": "Play a sound alongside notifications."
+        },
+        "terminalNotify.soundType": {
+          "type": "string",
+          "enum": [
+            "system",
+            "custom"
+          ],
+          "default": "system",
+          "description": "Which sound to play when enableSound is on."
+        },
+        "terminalNotify.customSound": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom sound file, used when soundType is 'custom'."
+        },
+        "terminalNotify.ignoreCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Commands to never notify for. Supports exact strings and /regex/ patterns."
+        },
+        "terminalNotify.showDuration": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the command's execution duration in notifications."
+        },
+        "terminalNotify.showTerminalName": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the terminal name in notifications."
+        },
+        "terminalNotify.showExitCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the exit code in failure notifications."
+        },
+        "terminalNotify.nativeNotifications": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also trigger a native OS notification when VS Code is minimized or unfocused."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test:unit": "mocha --config .mocharc.unit.json",
+    "test:integration": "npm run compile && node ./out/test/runTest.js",
+    "pretest": "npm run lint",
+    "test": "npm run test:unit && npm run test:integration",
+    "package:vsix": "vsce package",
+    "publish:marketplace": "vsce publish"
+  },
+  "dependencies": {
+    "node-notifier": "^10.0.1"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.x",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.43",
+    "@types/node-notifier": "^8.0.5",
+    "@types/vscode": "^1.93.0",
+    "@typescript-eslint/eslint-plugin": "^7.x",
+    "@typescript-eslint/parser": "^7.x",
+    "@vscode/test-electron": "^2.x",
+    "eslint": "^8.x",
+    "glob": "^10.x",
+    "mocha": "^10.8.2",
+    "prettier": "^3.x",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "vsce": "^2.x"
+  }
+}
