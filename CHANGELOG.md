@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - Unreleased
 
+### Added
+
+- Initial Shelltify release with VS Code terminal command lifecycle tracking via Shell Integration.
+- Success, failure, and cancelled notifications with independent toggles, duration, terminal name, and exit code details.
+- Native OS notifications that can use a full-image asset per notification kind.
+- Persistent history, status-bar running-command indicator, master enable/disable toggle, and test commands for previewing notifications.
+- Automatic Shell Integration detection warnings and a full settings surface.
+
+### Changed
+
+- Rebranded the extension from Terminal Notify to Shelltify across the manifest, output channel, commands, and docs.
+- Updated packaging and publishing guidance to support local VSIX builds and Marketplace publishing with GitHub Actions.
+
 ### Fixed
 
 - **Shell Integration detection is now per-terminal, not global.** Previously, one terminal (e.g. PowerShell) successfully establishing Shell Integration silently satisfied the check for *all* terminals — so a cmd.exe terminal opened afterwards, which VS Code has much weaker Shell Integration support for, was never flagged as unmonitored. Every terminal is now watched independently, with its own grace period and its own warning (logged always; the onboarding popup still only nags once).
@@ -36,4 +49,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automatic detection of missing Shell Integration, with a one-time warning and a link to VS Code's docs.
 - Full settings surface (12 settings) — see README.
 
-[0.1.0]: https://github.com/your-publisher-id/terminal-notify/releases/tag/v0.1.0
+[0.1.0]: https://github.com/your-publisher-id/shelltify/releases/tag/v0.1.0

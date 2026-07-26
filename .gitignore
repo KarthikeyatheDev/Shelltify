@@ -47,6 +47,8 @@ Thumbs.db
 *.token
 *.secret
 *.local
+secrets/**
+config/local.*
 
 # VSIX packages / release artifacts
 *.vsix

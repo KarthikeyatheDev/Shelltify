@@ -29,10 +29,17 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const shellIntegrationMonitor = new ShellIntegrationMonitor(context, logger);
 
-  const iconPath = vscode.Uri.joinPath(context.extensionUri, 'resources', 'icon.png').fsPath;
-  
+  const defaultIconPath = vscode.Uri.joinPath(context.extensionUri, 'resources', 'logo.png').fsPath;
+  const successIconPath = vscode.Uri.joinPath(context.extensionUri, 'resources', 'logo-1.png').fsPath;
+  const errorIconPath = vscode.Uri.joinPath(context.extensionUri, 'resources', 'logo-2.png').fsPath;
+
   const toggle = new NotificationToggle(context);
-  const notificationService = new NotificationService(logger, iconPath);
+  const notificationService = new NotificationService(logger, defaultIconPath, {
+    success: successIconPath,
+    failure: errorIconPath,
+    cancelled: errorIconPath,
+    unknown: defaultIconPath,
+  });
   const terminalListener = new TerminalListener(logger, notificationService, toggle);
   const historyManager = new HistoryManager(context, logger);
   const statusBar = new StatusBarController(terminalListener);

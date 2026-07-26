@@ -31,7 +31,7 @@ export class NativeNotifier {
 
   constructor(private readonly logger: Logger, private readonly iconPath?: string) {}
 
-  notify(title: string, message: string, autoDismissSeconds?: number): void {
+  notify(title: string, message: string, autoDismissSeconds?: number, iconPath?: string): void {
     const fn = this.resolve();
     if (!fn) {
       return;
@@ -43,7 +43,9 @@ export class NativeNotifier {
       sound: false,
       appID: 'Shelltify',
     };
-    if (this.iconPath) {
+    if (iconPath) {
+      options.icon = iconPath;
+    } else if (this.iconPath) {
       options.icon = this.iconPath;
     }
     // Best-effort: respected by node-notifier's Linux (notify-send -t) and

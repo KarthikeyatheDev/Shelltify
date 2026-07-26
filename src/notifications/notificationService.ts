@@ -15,9 +15,10 @@ const ACTION_DISMISS = 'Dismiss';
 export class NotificationService {
   constructor(
     private readonly logger: Logger,
-    iconPath?: string,
+    private readonly defaultIconPath?: string,
+    private readonly nativeIconPaths?: { success?: string; failure?: string; cancelled?: string; unknown?: string },
     private readonly sound: SoundService = new SoundService(logger),
-    private readonly native: NativeNotifier = new NativeNotifier(logger, iconPath),
+    private readonly native: NativeNotifier = new NativeNotifier(logger, defaultIconPath),
   ) {}
 
   async notify(
@@ -42,7 +43,8 @@ export class NotificationService {
     if (settings.nativeNotifications) {
       if (isWindowUnfocused()) {
         this.logger.info(`Native channel: raising OS notification for "${record.commandLine}".`);
-        this.native.notify('Shelltify', message, settings.autoDismissSeconds);
+        const iconPath = this.resolveNativeIconPath(kind);
+        this.native.notify('Shelltify', message, settings.autoDismissSeconds, iconPath);
       } else {
         this.logger.info(
           `Native channel: skipped for "${record.commandLine}" — the VS Code window is currently focused.`,
@@ -61,6 +63,19 @@ export class NotificationService {
 
     const selection = await this.present(kind, message, settings);
     await this.handleAction(selection, record, terminal);
+  }
+
+  private resolveNativeIconPath(kind: NotificationKind): string | undefined {
+    switch (kind) {
+      case 'success':
+        return this.nativeIconPaths?.success ?? this.defaultIconPath;
+      case 'failure':
+        return this.nativeIconPaths?.failure ?? this.defaultIconPath;
+      case 'cancelled':
+        return this.nativeIconPaths?.cancelled ?? this.defaultIconPath;
+      case 'unknown':
+        return this.nativeIconPaths?.unknown ?? this.defaultIconPath;
+    }
   }
 
   private isPopupEnabled(kind: NotificationKind, settings: TerminalNotifySettings): boolean {

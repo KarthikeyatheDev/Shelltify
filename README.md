@@ -33,6 +33,16 @@ Or, from a packaged `.vsix`:
 code --install-extension shelltify-0.1.0.vsix
 ```
 
+### Build and publish
+
+```bash
+npm install
+npm run compile
+npm run package:vsix
+```
+
+To publish to the VS Code Marketplace, set a `VSCE_PAT` secret in GitHub Actions and run the publish workflow.
+
 ## Usage
 
 Just run commands in the integrated terminal as normal. Shelltify watches quietly in the background and pops up a notification once a command actually finishes.
@@ -150,8 +160,8 @@ npm run compile
 npx vsce package
 ```
 
-This produces `terminal-notify-<version>.vsix` in the project root — install it with
-`code --install-extension terminal-notify-<version>.vsix`.
+This produces `shelltify-<version>.vsix` in the project root — install it with
+`code --install-extension shelltify-<version>.vsix`.
 
 To publish to the VS Code Marketplace:
 
@@ -169,8 +179,7 @@ npx vsce publish
 `vsce publish` runs `vscode:prepublish` (which compiles) automatically, so a plain
 `npx vsce publish patch|minor|major` will also bump the version in `package.json` for you.
 
-Before your first real publish, swap out `resources/icon.png` — it currently ships as a flat-color
-placeholder — for a real 128×128 icon.
+Before your first real publish, swap out the assets in `resources/` with your final 128×128 branding if you want a more polished Marketplace appearance.
 
 ## License
 

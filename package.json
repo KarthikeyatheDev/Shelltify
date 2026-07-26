@@ -21,7 +21,7 @@
     "docker",
     "notify"
   ],
-  "icon": "resources/icon.png",
+  "icon": "resources/logo.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/your-publisher-id/shelltify.git"
