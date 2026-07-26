@@ -1,61 +1,91 @@
 # Shelltify
 
-Get notified the moment a terminal command finishes, fails, or is cancelled — no matter what it is. Docker builds, `npm install`, `cargo build`, `pytest`, a WSL script, a PowerShell job — Shelltify doesn't care what you ran, only when it stops running.
+> **Never wonder if your terminal command has finished again.**
 
-It works by reading VS Code's own [Shell Integration](https://code.visualstudio.com/docs/terminal/shell-integration) events, not by scraping terminal output. That means it's accurate for literally any command in any shell, and it costs nothing while your command is running — there's no polling, no scanning, no background timer.
+Shelltify notifies you the moment a terminal command **completes**, **fails**, or is **cancelled**. Whether you're building a Docker image, installing packages, running tests, compiling code, or executing long-running scripts, Shelltify lets you know the instant it's done.
 
-## Features
+Unlike extensions that scan terminal output, Shelltify uses **VS Code's built-in Shell Integration API** to detect command lifecycle events. It's lightweight, event-driven, and works without polling or parsing terminal output.
 
-- **Success / failure / cancelled notifications** — ✔ / ❌ / ⚠ popups with the command, duration, terminal name, and exit code (each individually toggleable).
-- **Long-running commands are left alone.** `npm run dev`, `docker compose up`, `tail -f` — anything that's still running never fires a notification, because there's no "end" event until it actually ends.
-- **Minimum duration filter.** Skip notifications for anything that finishes in under N seconds (default 3) — no point being told `ls` finished.
-- **Ignore list.** Exact-match or `/regex/` patterns for commands you never want to hear about.
-- **Sound** on success/failure/cancelled — system default or your own sound file.
-- **Native OS notifications** (Windows/macOS/Linux) when the VS Code window itself is unfocused or minimized, so you don't miss it while you're in another app.
-- **Multiple terminals, independently.** Two, ten, twenty terminals — each is tracked separately, and simultaneous commands never get crossed.
-- **History.** Every finished command is logged (terminal, command, start/end time, duration, exit code, status) and browsable from the Command Palette.
-- **Status bar.** An optional "Running commands: N" indicator, only shown while something's actually running.
-- **Notification actions.** Open Terminal, Copy Command, or Dismiss — right from the popup.
+---
 
-## Requirements
+## ✨ Features
 
-Shell Integration must be enabled for your shell — Shelltify has nothing to detect without it. It's on by default in recent VS Code for the common shells (bash, zsh, fish, PowerShell, cmd). See [VS Code's Shell Integration docs](https://code.visualstudio.com/docs/terminal/shell-integration) if notifications aren't firing. Shelltify checks for this automatically on startup and will let you know if nothing's been detected.
+- 🔔 **Instant notifications** for successful, failed, cancelled, and unknown command completions.
+- 🖥️ **Native OS notifications** when VS Code is minimized or unfocused.
+- 🔊 **Optional sound alerts** using the system sound or your own audio file.
+- ⏱️ **Minimum duration filter** to ignore short-lived commands.
+- 🚫 **Ignore list** with exact matches or regular expressions.
+- 📜 **Command history** with execution status, duration, terminal, and exit code.
+- 📊 **Status bar indicator** showing the number of currently running commands.
+- ⚡ **Independent tracking** across multiple terminals.
+- 🎛️ **Interactive notifications** with actions like **Open Terminal** and **Copy Command**.
 
-## Installation
+---
 
-1. Open the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`).
-2. Search for **Shelltify**.
-3. Click **Install**.
+## 📸 Screenshots
 
-Or, from a packaged `.vsix`:
+### Success Notification
+
+![Success Notification](images/success.png)
+
+### Failure Notification
+
+![Failure Notification](images/error.png)
+
+### Cancelled Notification
+
+![Cancelled Notification](images/cancel.png)
+
+### History
+
+![History](images/history.png)
+
+---
+
+## 🚀 Installation
+
+Install **Shelltify** directly from the **VS Code Marketplace**, or install a packaged `.vsix` manually:
 
 ```bash
 code --install-extension shelltify-0.1.0.vsix
 ```
 
-### Build and publish
+---
 
-```bash
-npm install
-npm run compile
-npm run package:vsix
-```
+## 📖 Usage
 
-To publish to the VS Code Marketplace, set a `VSCE_PAT` secret in GitHub Actions and run the publish workflow.
+Run commands in the integrated terminal as you normally would.
 
-## Usage
+Shelltify automatically watches command execution in the background and notifies you when the command finishes.
 
-Just run commands in the integrated terminal as normal. Shelltify watches quietly in the background and pops up a notification once a command actually finishes.
+Common examples include:
 
-Screenshots:
+- `docker build`
+- `npm install`
+- `cargo build`
+- `pytest`
+- `mvn package`
+- `python train.py`
+- `terraform apply`
 
-> _[Screenshot placeholder: success notification]_
->
-> _[Screenshot placeholder: failure notification with exit code]_
->
-> _[Screenshot placeholder: history quick pick]_
->
-> _[Screenshot placeholder: status bar running-commands indicator]_
+No additional setup is required for supported shells.
+
+---
+
+## ⚙️ Requirements
+
+Shelltify relies on **VS Code Shell Integration**.
+
+Shell Integration is enabled by default in modern versions of VS Code for most supported shells, including:
+
+- PowerShell
+- Bash
+- Zsh
+- Fish
+- WSL
+
+If notifications aren't appearing, open the **Shelltify** output channel to verify that Shell Integration has been detected.
+
 
 ## Settings
 
@@ -132,12 +162,6 @@ Native notifications also only fire while the VS Code window is unfocused (by de
 **A command finished but I never got notified.**
 Check the output channel for a line starting with "Notification skipped for..." — it names the exact reason (ignore list, notifications toggled off, etc.). If instead you see "Could not determine an exit code," that's the Shell Integration limitation above — you should still get a "❔ finished (exit code unknown)" notification for it; if you don't see even that, check whether `shelltify.toggleNotifications` was switched off.
 
-## Roadmap
-
-- Export history to JSON/CSV from the Command Palette
-- Search/filter within the history view
-- Activity Bar badge for the running-command count
-- Optional integration with VS Code Tasks
 
 ## Contributing
 
